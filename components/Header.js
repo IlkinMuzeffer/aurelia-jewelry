@@ -1,9 +1,12 @@
 'use client';
 
+import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
+import { useAuth } from '@/context/AuthContext';
 
 export default function Header({ onNavigate }) {
   const { cartCount, setDrawerOpen } = useCart();
+  const { user } = useAuth();
 
   return (
     <header className="site-header">
@@ -21,10 +24,15 @@ export default function Header({ onNavigate }) {
           <a href="#catalog" onClick={(e) => { e.preventDefault(); onNavigate('Ожерелья'); }}>Ожерелья</a>
         </nav>
 
-        <button className="cart-btn" onClick={() => setDrawerOpen(true)}>
-          Корзина
-          {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
-        </button>
+        <div className="d-flex align-items-center gap-3">
+          <Link href="/account" className="btn-outline" style={{ padding: '9px 16px', fontSize: 13 }}>
+            {user ? 'Кабинет' : 'Войти'}
+          </Link>
+          <button className="cart-btn" onClick={() => setDrawerOpen(true)}>
+            Корзина
+            {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+          </button>
+        </div>
       </div>
     </header>
   );

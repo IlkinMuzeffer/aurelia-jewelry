@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { money } from '@/lib/format';
+import { supabase } from '@/lib/supabaseClient';
 
 const initialForm = { name: '', phone: '', city: '', address: '', payment: 'card' };
 
@@ -39,9 +40,15 @@ export default function CheckoutModal() {
     setSubmitError('');
 
     try {
+      const { data: { session } } = await supabase.auth.getSession();
+      const headers = { 'Content-Type': 'application/json' };
+      if (session?.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
+      }
+
       const res = await fetch('/api/orders', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify({
           name: form.name,
           phone: form.phone,

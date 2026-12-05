@@ -1,6 +1,9 @@
 import { NextResponse } from 'next/server';
 import { randomUUID } from 'crypto';
-import { supabase } from '@/lib/supabaseClient';
+import { createClient } from '@supabase/supabase-js';
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export async function POST(request) {
   const body = await request.json();
@@ -10,6 +13,12 @@ export async function POST(request) {
   if (!name || !phone || !city || !address || !items?.length) {
     return NextResponse.json({ error: 'Отсутствуют обязательные поля' }, { status: 400 });
   }
+
+  const authHeader = request.headers.get('authorization');
+
+  const supabase = authHeader
+    ? createClient(supabaseUrl, supabaseAnonKey, { global: { headers: { Authorization: authHeader } } })
+    : createClient(supabaseUrl, supabaseAnonKey);
 
   const orderId = randomUUID();
 
