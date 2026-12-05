@@ -2,7 +2,7 @@
 
 import { useCart } from '@/context/CartContext';
 import { money } from '@/lib/format';
-import GemPlaceholder from './GemPlaceholder';
+import ProductImage from './ProductImage';
 
 export default function CartDrawer() {
   const {
@@ -33,7 +33,7 @@ export default function CartDrawer() {
             cartItems.map((item) => (
               <div className="cart-item d-flex" key={item.id}>
                 <div className="cart-item-media">
-                  <GemPlaceholder accent={item.accent} />
+                  <ProductImage src={item.image} alt={item.name} accent={item.accent} />
                 </div>
                 <div className="cart-item-info">
                   <p className="cart-item-name">{item.name}</p>

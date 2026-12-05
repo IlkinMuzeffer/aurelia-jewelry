@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { money } from '@/lib/format';
-import GemPlaceholder from './GemPlaceholder';
+import ProductImage from './ProductImage';
 
 export default function ProductModal() {
   const { quickViewProduct, setQuickViewProduct, addToCart, setDrawerOpen } = useCart();
@@ -23,7 +23,7 @@ export default function ProductModal() {
       <div className="aur-modal-wrap">
         <div className="aur-modal">
           <div className="aur-modal-media">
-            <GemPlaceholder accent={p.accent} />
+            <ProductImage src={p.image} alt={p.name} accent={p.accent} />
           </div>
           <div className="aur-modal-info position-relative">
             <button className="icon-btn aur-modal-close" onClick={close}>✕</button>

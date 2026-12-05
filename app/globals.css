@@ -108,7 +108,7 @@ footer { border-top: 1px solid var(--line); padding: 56px 15px 40px; }
 .icon-btn:hover { color: var(--gold-light); }
 .drawer-body { flex: 1; overflow-y: auto; padding: 12px 26px; }
 .cart-item { gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.cart-item-media { width: 64px; height: 64px; flex-shrink: 0; }
+.cart-item-media { width: 64px; height: 64px; flex-shrink: 0; position: relative; overflow: hidden; }
 .cart-item-info { flex: 1; min-width: 0; }
 .cart-item-name { font-family: var(--serif); font-size: 15px; color: var(--ivory); margin: 0 0 4px; }
 .cart-item-mat { font-size: 11.5px; color: var(--ivory-dim); margin: 0 0 10px; }
@@ -127,7 +127,7 @@ footer { border-top: 1px solid var(--line); padding: 56px 15px 40px; }
 /* ---------- Quick view modal (prefixed aur- to avoid Bootstrap .modal clash) ---------- */
 .aur-modal-wrap { position: fixed; inset: 0; z-index: 101; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .aur-modal { background: var(--bg-panel); border: 1px solid var(--line-strong); max-width: 720px; width: 100%; max-height: 90vh; overflow-y: auto; display: flex; }
-.aur-modal-media { flex: 1; min-height: 320px; }
+.aur-modal-media { flex: 1; min-height: 320px; position: relative; overflow: hidden; }
 .aur-modal-info { flex: 1; padding: 36px 34px; }
 .aur-modal-close { position: absolute; top: 20px; right: 20px; }
 .aur-modal-cat { font-size: 12px; color: var(--gold); letter-spacing: 0.06em; margin-bottom: 10px; }

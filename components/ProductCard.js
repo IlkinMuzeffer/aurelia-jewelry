@@ -1,6 +1,6 @@
 'use client';
 
-import GemPlaceholder from './GemPlaceholder';
+import ProductImage from './ProductImage';
 import { money } from '@/lib/format';
 import { useCart } from '@/context/CartContext';
 
@@ -10,7 +10,7 @@ export default function ProductCard({ product }) {
   return (
     <div className="card-item" onClick={() => setQuickViewProduct(product)}>
       <div className="card-media">
-        <GemPlaceholder accent={product.accent} />
+        <ProductImage src={product.image} alt={product.name} accent={product.accent} />
       </div>
       <div className="product-body">
         <div className="card-cat">{product.category}</div>
