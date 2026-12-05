@@ -12,6 +12,9 @@ export default function CheckoutModal() {
   const [form, setForm] = useState(initialForm);
   const [error, setError] = useState(false);
   const [orderNumber, setOrderNumber] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+
 
   if (!checkoutOpen) return null;
 
@@ -31,11 +34,37 @@ export default function CheckoutModal() {
     setStep(2);
   };
 
-  const confirmOrder = () => {
-    setOrderNumber('#' + Math.floor(10000 + Math.random() * 89999));
-    clearCart();
-    setStep(4);
-  };
+  const confirmOrder = async () => {
+    setSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const res = await fetch('/api/orders', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          phone: form.phone,
+          city: form.city,
+          address: form.address,
+          payment: form.payment,
+          items: cartItems.map((i) => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, qty: i.qty })),
+          total: cartTotal
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Не удалось оформить заказ');
+      }
+      setOrderNumber('#' + data.orderId.slice(0, 8).toUpperCase());
+      clearCart();
+      setStep(4);
+    } catch (err) {
+      setSubmitError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   const payLabel = { card: 'Банковская карта', sbp: 'СБП', cash: 'Наличными при получении' }[form.payment];
 
@@ -153,9 +182,12 @@ export default function CheckoutModal() {
               Адрес: {form.city}, {form.address}<br />
               Оплата: {payLabel}
             </p>
+            {submitError && <p className="field-error">{submitError}</p>}
             <div className="checkout-actions d-flex gap-3">
               <button className="btn-outline full-btn flex-fill" onClick={() => setStep(2)}>Назад</button>
-              <button className="btn-gold full-btn flex-fill" onClick={confirmOrder}>Подтвердить заказ</button>
+              <button className="btn-gold full-btn flex-fill" onClick={confirmOrder} disabled={submitting}>
+                {submitting ? 'Отправка...' : 'Подтвердить заказ'}
+              </button>
             </div>
           </>
         )}
