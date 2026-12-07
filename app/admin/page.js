@@ -16,7 +16,6 @@ export default function AdminPage() {
       setPassword(saved);
       loadOrders(saved);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadOrders = async (pwd) => {

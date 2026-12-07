@@ -20,5 +20,4 @@
 ## Növbəti addımlar
 
 - Real ödəniş üçün backend + ödəniş provayderi (YooKassa, CloudPayments, Stripe) qoşulmalıdır.
-- Real şəkillər üçün `components/GemPlaceholder.js` yerinə `next/image` ilə şəkil komponenti yazın.
-- Sifarişləri saxlamaq üçün verilənlər bazası (Postgres, Supabase və s.) və API route lazımdır.
+- Real şəkillər üçün `components/GemPlaceholder.js` yerinə `next/image` ilə şəkil komponenti yazmaq.

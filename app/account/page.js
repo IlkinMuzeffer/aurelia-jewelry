@@ -22,7 +22,6 @@ export default function AccountPage() {
     if (user) {
       loadOrders();
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
   const loadOrders = async () => {
