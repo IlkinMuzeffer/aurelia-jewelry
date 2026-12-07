@@ -3,6 +3,7 @@
 import { useCart } from '@/context/CartContext';
 import { money } from '@/lib/format';
 import ProductImage from './ProductImage';
+import { useEscapeClose } from '@/lib/useEscapeClose';
 
 export default function CartDrawer() {
   const {
@@ -14,6 +15,8 @@ export default function CartDrawer() {
     removeFromCart,
     setCheckoutOpen
   } = useCart();
+
+  useEscapeClose(drawerOpen, () => setDrawerOpen(false));
 
   if (!drawerOpen) return null;
 

@@ -4,18 +4,21 @@ import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { money } from '@/lib/format';
 import ProductImage from './ProductImage';
+import { useEscapeClose } from '@/lib/useEscapeClose';
 
 export default function ProductModal() {
   const { quickViewProduct, setQuickViewProduct, addToCart, setDrawerOpen } = useCart();
   const [qty, setQty] = useState(1);
 
-  if (!quickViewProduct) return null;
-  const p = quickViewProduct;
-
   const close = () => {
     setQuickViewProduct(null);
     setQty(1);
   };
+
+  useEscapeClose(!!quickViewProduct, close);
+
+  if (!quickViewProduct) return null;
+  const p = quickViewProduct;
 
   return (
     <>

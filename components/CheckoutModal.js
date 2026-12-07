@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useCart } from '@/context/CartContext';
 import { money } from '@/lib/format';
 import { supabase } from '@/lib/supabaseClient';
+import { useEscapeClose } from '@/lib/useEscapeClose';
 
 const initialForm = { name: '', phone: '', city: '', address: '', payment: 'card' };
 
@@ -16,15 +17,16 @@ export default function CheckoutModal() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
-
-  if (!checkoutOpen) return null;
-
   const close = () => {
     setCheckoutOpen(false);
     setStep(1);
     setForm(initialForm);
     setError(false);
   };
+
+  useEscapeClose(checkoutOpen, close);
+
+  if (!checkoutOpen) return null;
 
   const goStep2 = () => {
     if (!form.name.trim() || !form.phone.trim() || !form.city.trim() || !form.address.trim()) {
